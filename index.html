@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HaulGrid Logistics — Heavy-Duty Haulage & Contract Logistics</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Operations Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0A0A0A',
+                            surface: '#171717',
+                            border: '#262626',
+                            light: '#E5E5E5',
+                            white: '#FFFFFF',
+                            amber: '#F59E0B',
+                            emerald: '#10B981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A3A3A3;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #525252;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Slide-over drawer transition */
+        .drawer-enter {
+            transform: translateX(100%);
+        }
+        .drawer-open {
+            transform: translateX(0);
+        }
+        /* Toast animation */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-anim {
+            animation: slideUp 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden bg-white text-[#0A0A0A]">
+
+    <!-- ========================================== -->
+    <!-- PUBLIC BRAND WEBSITE VIEW                  -->
+    <!-- ========================================== -->
+    <div id="public-view" class="min-h-screen flex flex-col">
+        <!-- Sticky Top Navigation Bar -->
+        <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-[#E5E5E5]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+                <!-- Brand Wordmark -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    <div class="w-8 h-8 bg-[#0A0A0A] text-white flex items-center justify-center rounded-sm">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+                            <path d="M3 7h12v10H3z"/>
+                            <path d="M15 10h4l2 3v4h-6z"/>
+                            <circle cx="7" cy="18" r="2" fill="white"/>
+                            <circle cx="17" cy="18" r="2" fill="white"/>
+                        </svg>
+                    </div>
+                    <span class="brand-name-display font-bold tracking-tight text-lg uppercase">HAULGRID</span>
+                </div>
+
+                <!-- Center Nav Links (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600">
+                    <a href="#services" class="hover:text-[#0A0A0A] transition-colors">Services</a>
+                    <a href="#corridors" class="hover:text-[#0A0A0A] transition-colors">Corridors</a>
+                    <a href="#fleet-preview" class="hover:text-[#0A0A0A] transition-colors">Fleet</a>
+                    <a href="#quote" class="hover:text-[#0A0A0A] transition-colors">About</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#quote" class="hidden sm:inline-flex items-center px-4 py-2 text-xs sm:text-sm font-semibold border border-[#0A0A0A] text-[#0A0A0A] hover:bg-neutral-100 rounded-md transition-colors">
+                        Get a Quote
+                    </a>
+                    <button onclick="switchView('dashboard')" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold bg-[#0A0A0A] text-white hover:bg-[#262626] rounded-md transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+                        Operations Dashboard
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="w-full border-b border-[#E5E5E5]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-neutral-100 border border-[#E5E5E5] rounded-full text-xs font-medium text-neutral-700">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                        Live Dispatch Telemetry Across 14 Interstate Corridors
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-[#0A0A0A]">
+                        Precision Heavy-Duty Haulage Across Nigeria.
+                    </h1>
+                    <p class="text-base sm:text-lg text-neutral-600 max-w-2xl leading-relaxed">
+                        Tech-driven contract logistics, containerized cargo, and real-time fleet visibility connecting Apapa &amp; Tin Can Island ports, Lagos industrial hubs, and major interstate corridors.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#quote" class="px-6 py-3.5 bg-[#0A0A0A] text-white text-sm font-semibold rounded-md hover:bg-[#262626] transition-colors inline-flex items-center gap-2">
+                            Request Dispatch
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="switchView('dashboard')" class="px-6 py-3.5 bg-white text-[#0A0A0A] border border-[#0A0A0A] text-sm font-semibold rounded-md hover:bg-neutral-50 transition-colors inline-flex items-center gap-2">
+                            Open Dashboard
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Geometric Dark Industrial Graphic Panel -->
+                <div class="lg:col-span-5">
+                    <div class="bg-[#0A0A0A] text-white p-6 sm:p-8 rounded-lg border border-[#262626] relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#262626]">
+                            <span class="text-xs font-medium uppercase tracking-widest text-neutral-400">Live Corridor Map</span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#10B981]">
+                                <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+                                42 Rigs Active
+                            </span>
+                        </div>
+                        <!-- Crisp SVG Industrial Route Vector -->
+                        <svg viewBox="0 0 400 220" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Grid lines -->
+                            <path d="M0 55H400M0 110H400M0 165H400M100 0V220M200 0V220M300 0V220" stroke="#1F1F1F" stroke-width="1"/>
+                            <!-- Corridor Paths -->
+                            <path d="M55 170 L140 130 L250 75 L345 45" stroke="#525252" stroke-width="2" stroke-dasharray="6 4"/>
+                            <path d="M55 170 L140 130 L220 155 L335 180" stroke="#F59E0B" stroke-width="2"/>
+                            <path d="M55 170 L140 130 L175 65" stroke="#10B981" stroke-width="2"/>
+                            <!-- Nodes -->
+                            <circle cx="55" cy="170" r="7" fill="#FFFFFF"/>
+                            <circle cx="55" cy="170" r="12" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.5"/>
+                            <text x="28" y="198" fill="#FFFFFF" font-size="11" font-family="Poppins" font-weight="600">APAPA</text>
+
+                            <circle cx="140" cy="130" r="5" fill="#E5E5E5"/>
+                            <text x="115" y="118" fill="#A3A3A3" font-size="10" font-family="Poppins">IBADAN</text>
+
+                            <circle cx="250" cy="75" r="5" fill="#FFFFFF"/>
+                            <text x="228" y="62" fill="#E5E5E5" font-size="10" font-family="Poppins" font-weight="500">ABUJA</text>
+
+                            <circle cx="345" cy="45" r="5" fill="#10B981"/>
+                            <text x="322" y="32" fill="#10B981" font-size="10" font-family="Poppins" font-weight="600">KANO</text>
+
+                            <circle cx="335" cy="180" r="5" fill="#F59E0B"/>
+                            <text x="275" y="200" fill="#F59E0B" font-size="10" font-family="Poppins" font-weight="500">PORT HARCOURT</text>
+
+                            <circle cx="175" cy="65" r="4" fill="#A3A3A3"/>
+                            <text x="155" y="50" fill="#A3A3A3" font-size="10" font-family="Poppins">ILORIN</text>
+                        </svg>
+                        <div class="mt-6 pt-4 border-t border-[#262626] grid grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <p class="text-neutral-400">Primary Hub</p>
+                                <p class="font-semibold text-white mt-0.5">Apapa &amp; Tin Can Ports</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-neutral-400">Avg. Transit ETA</p>
+                                <p class="font-semibold text-[#10B981] tabular-nums mt-0.5">98.4% On-Time</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Metrics Strip -->
+        <section class="w-full bg-[#0A0A0A] text-white border-b border-[#262626]">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#262626]">
+                <div class="p-6 sm:p-8">
+                    <p class="text-3xl sm:text-4xl font-bold tabular-nums">98.4%</p>
+                    <p class="text-xs sm:text-sm text-neutral-400 mt-1">On-Time Delivery Rate</p>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <p class="text-3xl sm:text-4xl font-bold tabular-nums">42</p>
+                    <p class="text-xs sm:text-sm text-neutral-400 mt-1">Active Heavy-Duty Rigs</p>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <p class="text-3xl sm:text-4xl font-bold tabular-nums">14</p>
+                    <p class="text-xs sm:text-sm text-neutral-400 mt-1">Interstate Corridors</p>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <p class="text-3xl sm:text-4xl font-bold tabular-nums flex items-center gap-2">
+                        24/7
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+                    </p>
+                    <p class="text-xs sm:text-sm text-neutral-400 mt-1">Live GPS Telemetry</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services Grid -->
+        <section id="services" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-2xl mb-12">
+                <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-2">Core Capabilities</p>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Built for industrial scale and port reliability.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-8 border border-[#E5E5E5] rounded-lg hover:border-[#0A0A0A] transition-colors bg-white group">
+                    <div class="w-11 h-11 bg-[#0A0A0A] text-white rounded-md flex items-center justify-center mb-5">
+                        <i data-lucide="container" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Port-to-Warehouse Container Haulage</h3>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        Priority scheduling and fast turnaround for 20ft and 40ft containers moving out of Apapa and Tin Can Island ports directly to bonded terminals and factory warehouses.
+                    </p>
+                </div>
+
+                <div class="p-8 border border-[#E5E5E5] rounded-lg hover:border-[#0A0A0A] transition-colors bg-white group">
+                    <div class="w-11 h-11 bg-[#0A0A0A] text-white rounded-md flex items-center justify-center mb-5">
+                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Dedicated Contract Logistics</h3>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        Assigned fleet capacity for FMCG distributors and manufacturing plants in Ikeja, Agbara, Sagamu, and Ogun State with SLA-backed delivery windows.
+                    </p>
+                </div>
+
+                <div id="corridors" class="p-8 border border-[#E5E5E5] rounded-lg hover:border-[#0A0A0A] transition-colors bg-white group">
+                    <div class="w-11 h-11 bg-[#0A0A0A] text-white rounded-md flex items-center justify-center mb-5">
+                        <i data-lucide="route" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Interstate Heavy Freight</h3>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        Long-haul flatbed, bulk, and palletized transport across Nigeria's primary trade axes: Lagos to Abuja, Kano, Port Harcourt, Onitsha, and Ibadan.
+                    </p>
+                </div>
+
+                <div class="p-8 border border-[#E5E5E5] rounded-lg hover:border-[#0A0A0A] transition-colors bg-white group">
+                    <div class="w-11 h-11 bg-[#0A0A0A] text-white rounded-md flex items-center justify-center mb-5">
+                        <i data-lucide="radar" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Real-Time Dispatch &amp; Telemetry</h3>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        Live location tracking, automated milestone updates, fuel efficiency monitoring, and instant e-POD confirmation via our Operations Dashboard.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Quote & Fleet Preview Section -->
+        <section id="quote" class="w-full bg-neutral-50 border-y border-[#E5E5E5] py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 space-y-6">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500">Instant Estimate</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Get a live Naira (₦) freight quote.</h2>
+                    <p class="text-sm text-neutral-600 leading-relaxed">
+                        Calculate transparent corridor pricing for containerized or bulk freight. Once generated, you can push your request straight into the Operations Dashboard as a pending shipment.
+                    </p>
+                    <div id="fleet-preview" class="pt-4 space-y-3 border-t border-[#E5E5E5]">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Featured Heavy-Duty Fleet</p>
+                        <div class="flex items-center justify-between text-sm py-2 border-b border-[#E5E5E5]">
+                            <span class="font-medium">MAN TGX 18.440 Prime Mover</span>
+                            <span class="text-neutral-500 text-xs">40T Capacity</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm py-2 border-b border-[#E5E5E5]">
+                            <span class="font-medium">Mercedes-Benz Actros 2640</span>
+                            <span class="text-neutral-500 text-xs">45T Capacity</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm py-2">
+                            <span class="font-medium">Sinotruk Howo 371 Flatbed</span>
+                            <span class="text-neutral-500 text-xs">35T Capacity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Quote Form Card -->
+                <div class="lg:col-span-7 bg-white border border-[#E5E5E5] rounded-lg p-6 sm:p-8 shadow-sm">
+                    <form id="quote-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">Origin</label>
+                                <select id="q-origin" class="w-full px-3.5 py-2.5 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A] bg-white">
+                                    <option value="Apapa Port">Apapa Port (Lagos)</option>
+                                    <option value="Tin Can Island">Tin Can Island (Lagos)</option>
+                                    <option value="Ikeja">Ikeja Industrial Estate</option>
+                                    <option value="Ogun (Agbara)">Ogun (Agbara Hub)</option>
+                                    <option value="Ibadan">Ibadan Depot</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">Destination</label>
+                                <select id="q-destination" class="w-full px-3.5 py-2.5 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A] bg-white">
+                                    <option value="Ibadan">Ibadan</option>
+                                    <option value="Abuja">Abuja (FCT)</option>
+                                    <option value="Kano">Kano</option>
+                                    <option value="Port Harcourt">Port Harcourt</option>
+                                    <option value="Ikeja">Ikeja Warehouse</option>
+                                    <option value="Onitsha">Onitsha</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">Cargo Type</label>
+                                <select id="q-cargo" class="w-full px-3.5 py-2.5 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A] bg-white">
+                                    <option value="20ft Container">20ft Container</option>
+                                    <option value="40ft Container" selected>40ft Container</option>
+                                    <option value="Flatbed / Bulk">Flatbed / Bulk</option>
+                                    <option value="Palletized FMCG">Palletized FMCG</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">Weight (Tons)</label>
+                                <input id="q-weight" type="number" min="1" max="50" value="28" class="w-full px-3.5 py-2.5 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">Company / Client Name</label>
+                            <input id="q-client" type="text" placeholder="e.g., Dangote Packaging Ltd" class="w-full px-3.5 py-2.5 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A]">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-[#0A0A0A] text-white text-sm font-semibold rounded-md hover:bg-[#262626] transition-colors">
+                            Calculate Estimate (₦)
+                        </button>
+                    </form>
+
+                    <!-- Generated Estimate Result Box -->
+                    <div id="quote-result" class="hidden mt-6 p-5 bg-[#0A0A0A] text-white rounded-md border border-[#262626]">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-neutral-400">Estimated Freight Cost</p>
+                                <p id="quote-price" class="text-3xl font-bold tabular-nums mt-1">₦0</p>
+                                <p id="quote-meta" class="text-xs text-neutral-400 mt-1"></p>
+                            </div>
+                            <button onclick="pushQuoteToDashboard()" class="px-4 py-2.5 bg-[#10B981] text-[#0A0A0A] text-xs font-bold uppercase tracking-wider rounded-md hover:bg-emerald-400 transition-colors whitespace-nowrap">
+                                Push to Dashboard →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimalist Footer -->
+        <footer class="bg-white border-t border-[#E5E5E5] py-12 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div>
+                    <p class="brand-name-display font-bold tracking-tight text-base uppercase">HAULGRID LOGISTICS</p>
+                    <p class="text-xs text-neutral-500 mt-1">14 Creek Road, Apapa, Lagos, Nigeria • ops@haulgrid.ng • +234 (0) 1 800 HAUL</p>
+                </div>
+                <div class="flex items-center gap-6 text-xs font-medium text-neutral-600">
+                    <a href="#services" class="hover:text-[#0A0A0A]">Services</a>
+                    <a href="#corridors" class="hover:text-[#0A0A0A]">Corridors</a>
+                    <a href="#quote" class="hover:text-[#0A0A0A]">Get a Quote</a>
+                    <button onclick="switchView('dashboard')" class="hover:text-[#0A0A0A] underline underline-offset-4">Dashboard</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- OPERATIONS DASHBOARD VIEW                  -->
+    <!-- ========================================== -->
+    <div id="dashboard-view" class="hidden min-h-screen bg-[#F7F7F7] flex flex-col lg:flex-row">
+        <!-- Left Sidebar (Desktop) -->
+        <aside class="w-full lg:w-64 bg-[#0A0A0A] text-white flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#262626] shrink-0">
+            <div>
+                <!-- Sidebar Header -->
+                <div class="h-16 px-5 flex items-center justify-between border-b border-[#262626]">
+                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('public')">
+                        <div class="w-7 h-7 bg-white text-[#0A0A0A] flex items-center justify-center rounded-sm">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M3 7h12v10H3z"/><path d="M15 10h4l2 3v4h-6z"/>
+                            </svg>
+                        </div>
+                        <span class="brand-name-display font-bold tracking-tight text-sm uppercase">HAULGRID</span>
+                    </div>
+                    <button onclick="switchView('public')" class="text-xs text-neutral-400 hover:text-white flex items-center gap-1" title="Back to Website">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        Site
+                    </button>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="p-3 flex lg:flex-col gap-1 overflow-x-auto">
+                    <button onclick="setDashTab('overview')" data-tab="overview" class="dash-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors bg-[#262626] text-white">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        Overview
+                    </button>
+                    <button onclick="setDashTab('shipments')" data-tab="shipments" class="dash-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-neutral-400 hover:text-white hover:bg-[#171717]">
+                        <i data-lucide="truck" class="w-4 h-4"></i>
+                        Active Shipments
+                    </button>
+                    <button onclick="setDashTab('fleet')" data-tab="fleet" class="dash-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-neutral-400 hover:text-white hover:bg-[#171717]">
+                        <i data-lucide="gauge" class="w-4 h-4"></i>
+                        Fleet Status
+                    </button>
+                    <button onclick="setDashTab('reports')" data-tab="reports" class="dash-nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-neutral-400 hover:text-white hover:bg-[#171717]">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                        Reports
+                    </button>
+                    <button onclick="openNewDispatchModal()" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-[#10B981] hover:bg-[#171717] lg:mt-2 border border-dashed border-[#262626]">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        New Dispatch
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Brand Rename Settings (Desktop Bottom) -->
+            <div class="hidden lg:block p-4 border-t border-[#262626]">
+                <label class="block text-[10px] uppercase tracking-widest text-neutral-500 mb-1.5">Brand Name</label>
+                <input id="brand-rename-input" type="text" value="HAULGRID" oninput="updateBrandName(this.value)" class="w-full px-3 py-1.5 text-xs bg-[#171717] border border-[#262626] rounded text-white focus:outline-none focus:border-neutral-500 uppercase">
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <!-- Top Bar -->
+            <header class="h-16 bg-white border-b border-[#E5E5E5] px-4 sm:px-8 flex items-center justify-between">
+                <div>
+                    <h1 id="dash-page-title" class="text-lg sm:text-xl font-bold tracking-tight">Operations Overview</h1>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 bg-neutral-100 rounded-full text-xs font-medium text-neutral-700">
+                        <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+                        System Live
+                    </span>
+                    <button onclick="openNewDispatchModal()" class="px-3.5 py-2 bg-[#0A0A0A] text-white text-xs font-semibold rounded-md hover:bg-[#262626] transition-colors inline-flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        New Dispatch
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-4 sm:p-8 space-y-6 max-w-7xl w-full mx-auto">
+                <!-- KPI Summary Row -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-lg border border-[#E5E5E5]">
+                        <p class="text-xs font-medium text-neutral-500">Total Active Trips</p>
+                        <p id="kpi-active-trips" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1">0</p>
+                        <p class="text-[11px] text-[#10B981] font-medium mt-1">↑ Live telemetry</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg border border-[#E5E5E5]">
+                        <p class="text-xs font-medium text-neutral-500">Revenue This Month</p>
+                        <p id="kpi-revenue" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1">₦0</p>
+                        <p class="text-[11px] text-neutral-500 mt-1">Calculated from shipments</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg border border-[#E5E5E5]">
+                        <p class="text-xs font-medium text-neutral-500">Fleet Utilization</p>
+                        <p id="kpi-utilization" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1">82%</p>
+                        <p class="text-[11px] text-[#10B981] font-medium mt-1">Optimal capacity</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-lg border border-[#E5E5E5]">
+                        <p class="text-xs font-medium text-neutral-500">Pending Quotes</p>
+                        <p id="kpi-pending" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1">0</p>
+                        <p class="text-[11px] text-[#F59E0B] font-medium mt-1">Awaiting dispatch</p>
+                    </div>
+                </div>
+
+                <!-- Shipments Table Section (Visible on Overview & Shipments tab) -->
+                <section id="section-shipments" class="bg-white border border-[#E5E5E5] rounded-lg overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <h2 class="text-base font-bold">Active Shipments &amp; Tracking</h2>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="relative">
+                                <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input id="shipment-search" type="text" oninput="renderShipments()" placeholder="Search trip, client, corridor..." class="pl-9 pr-3 py-1.5 text-xs sm:text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A] w-56">
+                            </div>
+                            <select id="shipment-filter" onchange="renderShipments()" class="px-3 py-1.5 text-xs sm:text-sm border border-[#E5E5E5] rounded-md bg-white focus:outline-none focus:border-[#0A0A0A]">
+                                <option value="All">All Statuses</option>
+                                <option value="In Transit">In Transit</option>
+                                <option value="Loading">Loading</option>
+                                <option value="Delayed">Delayed</option>
+                                <option value="Delivered">Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-neutral-50 border-b border-[#E5E5E5] text-[11px] uppercase tracking-wider text-neutral-500 font-semibold">
+                                    <th class="px-5 py-3">Trip ID</th>
+                                    <th class="px-5 py-3">Client</th>
+                                    <th class="px-5 py-3">Route Corridor</th>
+                                    <th class="px-5 py-3">Truck &amp; Driver</th>
+                                    <th class="px-5 py-3">Cargo</th>
+                                    <th class="px-5 py-3">ETA</th>
+                                    <th class="px-5 py-3">Status</th>
+                                    <th class="px-5 py-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shipments-tbody" class="divide-y divide-[#E5E5E5] text-sm">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Analytics Charts Section (Visible on Overview & Reports tab) -->
+                <section id="section-reports" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white border border-[#E5E5E5] rounded-lg p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-bold">Weekly Revenue Trend (₦ Millions)</h3>
+                            <span class="text-xs text-neutral-500">Last 7 days</span>
+                        </div>
+                        <div class="h-60 relative">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-[#E5E5E5] rounded-lg p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-bold">Shipment Volume by Corridor</h3>
+                            <span class="text-xs text-neutral-500">Active month</span>
+                        </div>
+                        <div class="h-60 relative">
+                            <canvas id="corridorChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Fleet Overview Section (Visible on Overview & Fleet tab) -->
+                <section id="section-fleet" class="bg-white border border-[#E5E5E5] rounded-lg p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-base font-bold">Heavy-Duty Fleet Status</h2>
+                        <span class="text-xs text-neutral-500">Real-time health &amp; fuel indicators</span>
+                    </div>
+                    <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TRIP DETAIL SLIDE-OVER DRAWER              -->
+    <!-- ========================================== -->
+    <div id="drawer-backdrop" class="hidden fixed inset-0 bg-black/40 z-50 transition-opacity" onclick="closeDrawer()"></div>
+    <div id="trip-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl border-l border-[#E5E5E5] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-[#E5E5E5] flex items-center justify-between">
+            <div>
+                <p id="drawer-trip-id" class="text-xs font-semibold text-neutral-500 uppercase tracking-wider"></p>
+                <h3 id="drawer-client" class="text-lg font-bold"></h3>
+            </div>
+            <button onclick="closeDrawer()" class="p-2 hover:bg-neutral-100 rounded-md">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="p-5 flex-1 overflow-y-auto space-y-6">
+            <div class="flex items-center justify-between">
+                <span id="drawer-corridor" class="text-sm font-semibold"></span>
+                <span id="drawer-status-badge"></span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div>
+                <div class="flex justify-between text-xs text-neutral-500 mb-1.5">
+                    <span>Trip Progress</span>
+                    <span id="drawer-progress-text" class="font-semibold text-[#0A0A0A]">0%</span>
+                </div>
+                <div class="w-full h-2 bg-neutral-100 rounded-full overflow-hidden">
+                    <div id="drawer-progress-bar" class="h-full bg-[#0A0A0A] transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Key Details Grid -->
+            <div class="grid grid-cols-2 gap-3 text-xs bg-neutral-50 p-4 rounded-lg border border-[#E5E5E5]">
+                <div>
+                    <p class="text-neutral-500">Assigned Truck</p>
+                    <p id="drawer-truck" class="font-semibold mt-0.5"></p>
+                </div>
+                <div>
+                    <p class="text-neutral-500">Driver &amp; Contact</p>
+                    <p id="drawer-driver" class="font-semibold mt-0.5"></p>
+                </div>
+                <div>
+                    <p class="text-neutral-500">Cargo Type</p>
+                    <p id="drawer-cargo" class="font-semibold mt-0.5"></p>
+                </div>
+                <div>
+                    <p class="text-neutral-500">Freight Value</p>
+                    <p id="drawer-value" class="font-semibold mt-0.5 tabular-nums"></p>
+                </div>
+            </div>
+
+            <!-- Milestone Timeline -->
+            <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">Milestone Timeline</h4>
+                <div id="drawer-timeline" class="space-y-4 border-l-2 border-[#E5E5E5] pl-4 ml-1.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 border-t border-[#E5E5E5] bg-neutral-50">
+            <button id="drawer-advance-btn" onclick="advanceSelectedTrip()" class="w-full py-3 bg-[#0A0A0A] text-white text-sm font-semibold rounded-md hover:bg-[#262626] transition-colors">
+                Advance Status
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- NEW DISPATCH MODAL                         -->
+    <!-- ========================================== -->
+    <div id="dispatch-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg border border-[#E5E5E5] w-full max-w-lg overflow-hidden shadow-xl">
+            <div class="p-5 border-b border-[#E5E5E5] flex items-center justify-between">
+                <h3 class="font-bold text-lg">Create New Dispatch</h3>
+                <button onclick="closeNewDispatchModal()" class="p-1.5 hover:bg-neutral-100 rounded-md">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="new-dispatch-form" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-neutral-600 mb-1">Client Name</label>
+                    <input id="nd-client" required type="text" placeholder="e.g., BUA Foods Plc" class="w-full px-3 py-2 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A]">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-600 mb-1">Origin</label>
+                        <input id="nd-origin" required type="text" value="Apapa Port" class="w-full px-3 py-2 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-600 mb-1">Destination</label>
+                        <input id="nd-dest" required type="text" value="Abuja" class="w-full px-3 py-2 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A]">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-600 mb-1">Truck &amp; Driver</label>
+                        <select id="nd-truck" class="w-full px-3 py-2 text-sm border border-[#E5E5E5] rounded-md bg-white focus:outline-none focus:border-[#0A0A0A]">
+                            <option value="HG-01 MAN TGX|Emeka Okafor">HG-01 MAN TGX — Emeka Okafor</option>
+                            <option value="HG-02 Actros|Musa Ibrahim">HG-02 Actros — Musa Ibrahim</option>
+                            <option value="HG-03 Howo 371|Tunde Adeyemi">HG-03 Howo 371 — Tunde Adeyemi</option>
+                            <option value="HG-04 DAF XF|Chidi Nwosu">HG-04 DAF XF — Chidi Nwosu</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-600 mb-1">Cargo Type</label>
+                        <select id="nd-cargo" class="w-full px-3 py-2 text-sm border border-[#E5E5E5] rounded-md bg-white focus:outline-none focus:border-[#0A0A0A]">
+                            <option>40ft Container</option>
+                            <option>20ft Container</option>
+                            <option>Flatbed / Bulk</option>
+                            <option>Palletized FMCG</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-neutral-600 mb-1">Freight Value (₦)</label>
+                    <input id="nd-value" required type="number" value="1450000" class="w-full px-3 py-2 text-sm border border-[#E5E5E5] rounded-md focus:outline-none focus:border-[#0A0A0A]">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeNewDispatchModal()" class="px-4 py-2 text-sm font-medium border border-[#E5E5E5] rounded-md hover:bg-neutral-50">Cancel</button>
+                    <button type="submit" class="px-4 py-2 text-sm font-semibold bg-[#0A0A0A] text-white rounded-md hover:bg-[#262626]">Dispatch Trip</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2"></div>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC & STATE                  -->
+    <!-- ========================================== -->
+    <script>
+        // Pre-populated Nigerian heavy-duty logistics data
+        let shipments = [
+            {
+                id: 'HG-8841',
+                client: 'Dangote Packaging Ltd',
+                origin: 'Apapa Port',
+                destination: 'Ibadan',
+                truck: 'HG-01 MAN TGX',
+                driver: 'Emeka Okafor',
+                phone: '+234 803 555 0192',
+                cargo: '40ft Container',
+                weight: '29 Tons',
+                value: 1150000,
+                etaSeconds: 4 * 3600 + 12 * 60 + 30,
+                status: 'In Transit'
+            },
+            {
+                id: 'HG-8842',
+                client: 'Nestlé Nigeria Plc',
+                origin: 'Ikeja',
+                destination: 'Abuja',
+                truck: 'HG-02 Mercedes Actros',
+                driver: 'Musa Ibrahim',
+                phone: '+234 809 555 0144',
+                cargo: 'Palletized FMCG',
+                weight: '24 Tons',
+                value: 2350000,
+                etaSeconds: 11 * 3600 + 45 * 60 + 10,
+                status: 'In Transit'
+            },
+            {
+                id: 'HG-8843',
+                client: 'Lafarge Africa',
+                origin: 'Ogun (Agbara)',
+                destination: 'Port Harcourt',
+                truck: 'HG-03 Howo 371',
+                driver: 'Tunde Adeyemi',
+                phone: '+234 802 555 0178',
+                cargo: 'Flatbed / Bulk',
+                weight: '34 Tons',
+                value: 2800000,
+                etaSeconds: 14 * 3600 + 20 * 60 + 5,
+                status: 'Delayed'
+            },
+            {
+                id: 'HG-8844',
+                client: 'Nigerian Breweries',
+                origin: 'Tin Can Island',
+                destination: 'Kano',
+                truck: 'HG-04 DAF XF',
+                driver: 'Chidi Nwosu',
+                phone: '+234 812 555 0110',
+                cargo: '40ft Container',
+                weight: '30 Tons',
+                value: 3100000,
+                etaSeconds: 2 * 3600 + 5 * 60 + 40,
+                status: 'Loading'
+            },
+            {
+                id: 'HG-8845',
+                client: 'Flour Mills Nigeria',
+                origin: 'Apapa Port',
+                destination: 'Ikeja',
+                truck: 'HG-05 Volvo FH16',
+                driver: 'Sadiq Bello',
+                phone: '+234 805 555 0161',
+                cargo: '20ft Container',
+                weight: '18 Tons',
+                value: 480000,
+                etaSeconds: 0,
+                status: 'Delivered'
+            }
+        ];
+
+        const fleet = [
+            { id: 'HG-01', model: 'MAN TGX 18.440', location: 'Lagos–Ibadan Expy', fuel: 74, health: 'Optimal', status: 'On Trip' },
+            { id: 'HG-02', model: 'Mercedes Actros 2640', location: 'Lokoja Axis', fuel: 62, health: 'Optimal', status: 'On Trip' },
+            { id: 'HG-03', model: 'Sinotruk Howo 371', location: 'Benin Bypass', fuel: 41, health: 'Check Tire', status: 'Delayed' },
+            { id: 'HG-04', model: 'DAF XF 105', location: 'Tin Can Terminal', fuel: 92, health: 'Optimal', status: 'Loading' },
+            { id: 'HG-05', model: 'Volvo FH16', location: 'Ikeja Depot', fuel: 88, health: 'Optimal', status: 'Available' },
+            { id: 'HG-06', model: 'MAN TGS 33.400', location: 'Apapa Hub', fuel: 95, health: 'Optimal', status: 'Available' }
+        ];
+
+        let selectedTripId = null;
+        let lastQuote = null;
+        let revenueChartInstance = null;
+        let corridorChartInstance = null;
+
+        // Helper: Format currency in Naira
+        function formatNaira(amount) {
+            return '₦' + Number(amount).toLocaleString('en-NG');
+        }
+
+        // Helper: Format ETA in 04h 12m 30s
+        function formatETA(totalSeconds) {
+            if (totalSeconds <= 0) return '00h 00m 00s';
+            const h = Math.floor(totalSeconds / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+            return `${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+        }
+
+        // Helper: Status Badge styling
+        function getStatusBadge(status) {
+            const styles = {
+                'In Transit': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                'Loading': 'bg-amber-50 text-amber-700 border-amber-200',
+                'Delayed': 'bg-red-50 text-red-700 border-red-200',
+                'Delivered': 'bg-neutral-100 text-neutral-700 border-neutral-200'
+            };
+            const dot = {
+                'In Transit': 'bg-[#10B981]',
+                'Loading': 'bg-[#F59E0B]',
+                'Delayed': 'bg-red-500',
+                'Delivered': 'bg-neutral-500'
+            };
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${styles[status] || styles['Delivered']}">
+                        <span class="w-1.5 h-1.5 rounded-full ${dot[status] || dot['Delivered']}"></span>
+                        ${status}
+                    </span>`;
+        }
+
+        // Toast notifications
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast-anim bg-[#0A0A0A] text-white text-xs font-medium px-4 py-3 rounded-md shadow-lg border border-[#262626] flex items-center gap-2';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#10B981]"></span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        // View Switcher (Public Website <-> Operations Dashboard)
+        function switchView(view) {
+            const pub = document.getElementById('public-view');
+            const dash = document.getElementById('dashboard-view');
+            if (view === 'dashboard') {
+                pub.classList.add('hidden');
+                dash.classList.remove('hidden');
+                renderDashboard();
+                initCharts();
+                window.scrollTo({ top: 0 });
+            } else {
+                dash.classList.add('hidden');
+                pub.classList.remove('hidden');
+                window.scrollTo({ top: 0 });
+            }
+            lucide.createIcons();
+        }
+
+        // Brand Name Customizer
+        function updateBrandName(val) {
+            const name = val.trim() || 'HAULGRID';
+            document.querySelectorAll('.brand-name-display').forEach(el => {
+                el.textContent = el.textContent.includes('LOGISTICS') ? `${name} LOGISTICS` : name;
+            });
+        }
+
+        // Quote Calculator
+        document.getElementById('quote-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const origin = document.getElementById('q-origin').value;
+            const dest = document.getElementById('q-destination').value;
+            const cargo = document.getElementById('q-cargo').value;
+            const weight = Math.max(1, Number(document.getElementById('q-weight').value) || 20);
+            const client = document.getElementById('q-client').value.trim() || 'Prospective Client';
+
+            // Realistic base pricing matrix in Naira
+            const baseRates = {
+                'Ibadan': 750000,
+                'Ikeja': 380000,
+                'Abuja': 1950000,
+                'Kano': 2650000,
+                'Port Harcourt': 2250000,
+                'Onitsha': 1850000
+            };
+            const cargoMultiplier = cargo === '40ft Container' ? 1.25 : cargo === 'Flatbed / Bulk' ? 1.15 : 1.0;
+            const base = baseRates[dest] || 1200000;
+            const estimate = Math.round((base * cargoMultiplier + weight * 15000) / 10000) * 10000;
+
+            lastQuote = { origin, dest, cargo, weight, client, estimate };
+            document.getElementById('quote-price').textContent = formatNaira(estimate);
+            document.getElementById('quote-meta').textContent = `${origin} → ${dest} • ${cargo} (${weight}T)`;
+            document.getElementById('quote-result').classList.remove('hidden');
+            showToast('Freight estimate calculated.');
+        });
+
+        function pushQuoteToDashboard() {
+            if (!lastQuote) return;
+            const newId = 'HG-' + (8846 + shipments.length);
+            shipments.unshift({
+                id: newId,
+                client: lastQuote.client,
+                origin: lastQuote.origin,
+                destination: lastQuote.dest,
+                truck: 'HG-06 MAN TGS',
+                driver: 'Pending Assignment',
+                phone: '+234 800 000 0000',
+                cargo: lastQuote.cargo,
+                weight: `${lastQuote.weight} Tons`,
+                value: lastQuote.estimate,
+                etaSeconds: 6 * 3600 + 30 * 60,
+                status: 'Loading'
+            });
+            showToast(`Shipment ${newId} pushed to dashboard!`);
+            switchView('dashboard');
+        }
+
+        // Dashboard Tab Navigation
+        function setDashTab(tab) {
+            document.querySelectorAll('.dash-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('bg-[#262626]', 'text-white');
+                    btn.classList.remove('text-neutral-400');
+                } else {
+                    btn.classList.remove('bg-[#262626]', 'text-white');
+                    btn.classList.add('text-neutral-400');
+                }
+            });
+
+            const secShip = document.getElementById('section-shipments');
+            const secRep = document.getElementById('section-reports');
+            const secFleet = document.getElementById('section-fleet');
+            const title = document.getElementById('dash-page-title');
+
+            if (tab === 'overview') {
+                secShip.classList.remove('hidden');
+                secRep.classList.remove('hidden');
+                secFleet.classList.remove('hidden');
+                title.textContent = 'Operations Overview';
+            } else if (tab === 'shipments') {
+                secShip.classList.remove('hidden');
+                secRep.classList.add('hidden');
+                secFleet.classList.add('hidden');
+                title.textContent = 'Active Shipments';
+            } else if (tab === 'fleet') {
+                secShip.classList.add('hidden');
+                secRep.classList.add('hidden');
+                secFleet.classList.remove('hidden');
+                title.textContent = 'Fleet Status';
+            } else if (tab === 'reports') {
+                secShip.classList.add('hidden');
+                secRep.classList.remove('hidden');
+                secFleet.classList.add('hidden');
+                title.textContent = 'Analytics & Reports';
+                initCharts();
+            }
+        }
+
+        // Render KPIs, Shipments & Fleet
+        function renderDashboard() {
+            const activeCount = shipments.filter(s => s.status !== 'Delivered').length;
+            const pendingCount = shipments.filter(s => s.status === 'Loading').length;
+            const totalRev = shipments.reduce((sum, s) => sum + Number(s.value), 0);
+
+            document.getElementById('kpi-active-trips').textContent = activeCount;
+            document.getElementById('kpi-revenue').textContent = formatNaira(totalRev);
+            document.getElementById('kpi-pending').textContent = pendingCount;
+
+            renderShipments();
+            renderFleet();
+        }
+
+        function renderShipments() {
+            const tbody = document.getElementById('shipments-tbody');
+            const query = document.getElementById('shipment-search').value.toLowerCase();
+            const filter = document.getElementById('shipment-filter').value;
+
+            const filtered = shipments.filter(s => {
+                const matchesFilter = filter === 'All' || s.status === filter;
+                const matchesQuery = s.id.toLowerCase().includes(query) ||
+                    s.client.toLowerCase().includes(query) ||
+                    s.origin.toLowerCase().includes(query) ||
+                    s.destination.toLowerCase().includes(query);
+                return matchesFilter && matchesQuery;
+            });
+
+            tbody.innerHTML = filtered.map(s => `
+                <tr class="hover:bg-neutral-50 transition-colors cursor-pointer" onclick="openDrawer('${s.id}')">
+                    <td class="px-5 py-3.5 font-semibold text-xs tabular-nums">${s.id}</td>
+                    <td class="px-5 py-3.5 font-medium">${s.client}</td>
+                    <td class="px-5 py-3.5 text-neutral-600 text-xs">${s.origin} → ${s.destination}</td>
+                    <td class="px-5 py-3.5">
+                        <div class="text-xs font-medium">${s.truck}</div>
+                        <div class="text-[11px] text-neutral-500">${s.driver}</div>
+                    </td>
+                    <td class="px-5 py-3.5 text-xs text-neutral-600">${s.cargo}</td>
+                    <td class="px-5 py-3.5 text-xs font-medium tabular-nums eta-cell" data-id="${s.id}">${formatETA(s.etaSeconds)}</td>
+                    <td class="px-5 py-3.5">${getStatusBadge(s.status)}</td>
+                    <td class="px-5 py-3.5 text-right">
+                        <button onclick="event.stopPropagation(); openDrawer('${s.id}')" class="px-2.5 py-1 text-xs font-medium border border-[#E5E5E5] rounded hover:border-[#0A0A0A] transition-colors">
+                            View
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderFleet() {
+            const grid = document.getElementById('fleet-grid');
+            grid.innerHTML = fleet.map(f => `
+                <div class="p-4 border border-[#E5E5E5] rounded-lg hover:border-[#0A0A0A] transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold bg-[#0A0A0A] text-white px-2 py-0.5 rounded">${f.id}</span>
+                        <span class="text-[11px] font-semibold ${f.status === 'Available' ? 'text-[#10B981]' : f.status === 'Delayed' ? 'text-red-600' : 'text-neutral-600'}">${f.status}</span>
+                    </div>
+                    <p class="font-semibold text-sm">${f.model}</p>
+                    <p class="text-xs text-neutral-500 mt-0.5">${f.location}</p>
+                    <div class="mt-3 pt-3 border-t border-[#E5E5E5]">
+                        <div class="flex justify-between text-[11px] mb-1">
+                            <span class="text-neutral-500">Fuel Level</span>
+                            <span class="font-semibold tabular-nums">${f.fuel}%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                            <div class="h-full ${f.fuel > 50 ? 'bg-[#0A0A0A]' : 'bg-[#F59E0B]'}" style="width: ${f.fuel}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Trip Detail Drawer
+        function openDrawer(id) {
+            const trip = shipments.find(s => s.id === id);
+            if (!trip) return;
+            selectedTripId = id;
+
+            document.getElementById('drawer-trip-id').textContent = `Trip ${trip.id}`;
+            document.getElementById('drawer-client').textContent = trip.client;
+            document.getElementById('drawer-corridor').textContent = `${trip.origin} → ${trip.destination}`;
+            document.getElementById('drawer-status-badge').innerHTML = getStatusBadge(trip.status);
+            document.getElementById('drawer-truck').textContent = trip.truck;
+            document.getElementById('drawer-driver').textContent = `${trip.driver} (${trip.phone})`;
+            document.getElementById('drawer-cargo').textContent = `${trip.cargo} • ${trip.weight}`;
+            document.getElementById('drawer-value').textContent = formatNaira(trip.value);
+
+            const progressMap = { 'Loading': 25, 'In Transit': 65, 'Delayed': 55, 'Delivered': 100 };
+            const pct = progressMap[trip.status] || 50;
+            document.getElementById('drawer-progress-text').textContent = `${pct}%`;
+            document.getElementById('drawer-progress-bar').style.width = `${pct}%`;
+
+            const advBtn = document.getElementById('drawer-advance-btn');
+            if (trip.status === 'Loading') {
+                advBtn.textContent = 'Mark as In Transit';
+                advBtn.disabled = false;
+                advBtn.classList.remove('opacity-50');
+            } else if (trip.status === 'In Transit' || trip.status === 'Delayed') {
+                advBtn.textContent = 'Mark as Delivered';
+                advBtn.disabled = false;
+                advBtn.classList.remove('opacity-50');
+            } else {
+                advBtn.textContent = 'Trip Completed';
+                advBtn.disabled = true;
+                advBtn.classList.add('opacity-50');
+            }
+
+            // Timeline
+            const steps = [
+                { label: 'Dispatch Confirmed', done: true },
+                { label: `Loading at ${trip.origin}`, done: trip.status !== 'Loading' },
+                { label: 'In Transit on Corridor', done: trip.status === 'Delivered' || trip.status === 'In Transit' },
+                { label: `Delivered at ${trip.destination}`, done: trip.status === 'Delivered' }
+            ];
+            document.getElementById('drawer-timeline').innerHTML = steps.map(st => `
+                <div class="relative">
+                    <span class="w-2.5 h-2.5 rounded-full absolute -left-[22px] top-1 ${st.done ? 'bg-[#0A0A0A]' : 'bg-neutral-300'}"></span>
+                    <p class="text-xs font-medium ${st.done ? 'text-[#0A0A0A]' : 'text-neutral-400'}">${st.label}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('drawer-backdrop').classList.remove('hidden');
+            document.getElementById('trip-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            document.getElementById('drawer-backdrop').classList.add('hidden');
+            document.getElementById('trip-drawer').classList.add('translate-x-full');
+        }
+
+        function advanceSelectedTrip() {
+            const trip = shipments.find(s => s.id === selectedTripId);
+            if (!trip) return;
+            if (trip.status === 'Loading') trip.status = 'In Transit';
+            else if (trip.status === 'In Transit' || trip.status === 'Delayed') {
+                trip.status = 'Delivered';
+                trip.etaSeconds = 0;
+            }
+            renderDashboard();
+            openDrawer(trip.id);
+            showToast(`Trip ${trip.id} updated to ${trip.status}`);
+        }
+
+        // New Dispatch Modal
+        function openNewDispatchModal() {
+            document.getElementById('dispatch-modal').classList.remove('hidden');
+        }
+        function closeNewDispatchModal() {
+            document.getElementById('dispatch-modal').classList.add('hidden');
+        }
+
+        document.getElementById('new-dispatch-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const [truck, driver] = document.getElementById('nd-truck').value.split('|');
+            const newId = 'HG-' + (8846 + shipments.length);
+            shipments.unshift({
+                id: newId,
+                client: document.getElementById('nd-client').value,
+                origin: document.getElementById('nd-origin').value,
+                destination: document.getElementById('nd-dest').value,
+                truck,
+                driver,
+                phone: '+234 803 555 0100',
+                cargo: document.getElementById('nd-cargo').value,
+                weight: '28 Tons',
+                value: Number(document.getElementById('nd-value').value) || 1000000,
+                etaSeconds: 8 * 3600 + 15 * 60,
+                status: 'Loading'
+            });
+            closeNewDispatchModal();
+            this.reset();
+            renderDashboard();
+            showToast(`New dispatch ${newId} created!`);
+        });
+
+        // Chart.js Analytics
+        function initCharts() {
+            const revCtx = document.getElementById('revenueChart');
+            const corCtx = document.getElementById('corridorChart');
+            if (!revCtx || !corCtx) return;
+
+            if (revenueChartInstance) revenueChartInstance.destroy();
+            if (corridorChartInstance) corridorChartInstance.destroy();
+
+            revenueChartInstance = new Chart(revCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Revenue (₦M)',
+                        data: [4.2, 5.8, 4.9, 7.1, 6.8, 5.4, 8.2],
+                        borderColor: '#0A0A0A',
+                        backgroundColor: 'rgba(10,10,10,0.06)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true,
+                        pointBackgroundColor: '#0A0A0A'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: '#F0F0F0' }, ticks: { font: { size: 11 } } },
+                        x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+                    }
+                }
+            });
+
+            corridorChartInstance = new Chart(corCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Apapa–Ibadan', 'Lagos–Abuja', 'Lagos–Kano', 'Lagos–PH', 'Ikeja–Ogun'],
+                    datasets: [{
+                        label: 'Trips',
+                        data: [28, 19, 14, 11, 22],
+                        backgroundColor: '#0A0A0A',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: '#F0F0F0' }, ticks: { font: { size: 11 } } },
+                        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        // Live ETA Ticking Timer (every second)
+        setInterval(() => {
+            shipments.forEach(s => {
+                if (s.status !== 'Delivered' && s.etaSeconds > 0) {
+                    s.etaSeconds -= 1;
+                }
+            });
+            document.querySelectorAll('.eta-cell').forEach(cell => {
+                const trip = shipments.find(s => s.id === cell.dataset.id);
+                if (trip) cell.textContent = formatETA(trip.etaSeconds);
+            });
+        }, 1000);
+
+        // Initialize icons on load
+        window.onload = function() {
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
