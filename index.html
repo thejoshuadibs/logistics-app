@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HaulGrid Logistics — Heavy-Duty Haulage & Contract Logistics</title>
+    <title>Mizendra Logistics — Heavy-Duty Haulage & Contract Logistics</title>
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,7 +97,7 @@
                             <circle cx="17" cy="18" r="2" fill="white"/>
                         </svg>
                     </div>
-                    <span class="brand-name-display font-bold tracking-tight text-lg uppercase">HAULGRID</span>
+                    <span class="brand-name-display font-bold tracking-tight text-lg uppercase">MIZENDRA</span>
                 </div>
 
                 <!-- Center Nav Links (Desktop) -->
@@ -375,8 +375,8 @@
         <footer class="bg-white border-t border-[#E5E5E5] py-12 mt-auto">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div>
-                    <p class="brand-name-display font-bold tracking-tight text-base uppercase">HAULGRID LOGISTICS</p>
-                    <p class="text-xs text-neutral-500 mt-1">14 Creek Road, Apapa, Lagos, Nigeria • ops@haulgrid.ng • +234 (0) 1 800 HAUL</p>
+                    <p class="brand-name-display font-bold tracking-tight text-base uppercase">MIZENDRA LOGISTICS</p>
+                    <p class="text-xs text-neutral-500 mt-1">14 Creek Road, Apapa, Lagos, Nigeria • ops@mizendra.ng • +234 (0) 1 800 HAUL</p>
                 </div>
                 <div class="flex items-center gap-6 text-xs font-medium text-neutral-600">
                     <a href="#services" class="hover:text-[#0A0A0A]">Services</a>
@@ -403,7 +403,7 @@
                                 <path d="M3 7h12v10H3z"/><path d="M15 10h4l2 3v4h-6z"/>
                             </svg>
                         </div>
-                        <span class="brand-name-display font-bold tracking-tight text-sm uppercase">HAULGRID</span>
+                        <span class="brand-name-display font-bold tracking-tight text-sm uppercase">MIZENDRA</span>
                     </div>
                     <button onclick="switchView('public')" class="text-xs text-neutral-400 hover:text-white flex items-center gap-1" title="Back to Website">
                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -439,7 +439,7 @@
             <!-- Brand Rename Settings (Desktop Bottom) -->
             <div class="hidden lg:block p-4 border-t border-[#262626]">
                 <label class="block text-[10px] uppercase tracking-widest text-neutral-500 mb-1.5">Brand Name</label>
-                <input id="brand-rename-input" type="text" value="HAULGRID" oninput="updateBrandName(this.value)" class="w-full px-3 py-1.5 text-xs bg-[#171717] border border-[#262626] rounded text-white focus:outline-none focus:border-neutral-500 uppercase">
+                <input id="brand-rename-input" type="text" value="MIZENDRA" oninput="updateBrandName(this.value)" class="w-full px-3 py-1.5 text-xs bg-[#171717] border border-[#262626] rounded text-white focus:outline-none focus:border-neutral-500 uppercase">
             </div>
         </aside>
 
@@ -848,7 +848,7 @@
 
         // Brand Name Customizer
         function updateBrandName(val) {
-            const name = val.trim() || 'HAULGRID';
+            const name = val.trim() || 'MIZENDRA';
             document.querySelectorAll('.brand-name-display').forEach(el => {
                 el.textContent = el.textContent.includes('LOGISTICS') ? `${name} LOGISTICS` : name;
             });
